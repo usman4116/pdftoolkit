@@ -27,7 +27,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ size
       request.headers.get("sec-fetch-site") !== "same-origin") {
     return new Response("", { status: 404, headers });
   }
-  const snippet = banner ? `<script>var atOptions = ${JSON.stringify({ key: banner.key, format: "iframe", height: banner.height, width: banner.width, params: {} })};</script><script data-cfasync="false" src="https://bauval.org/22/${banner.key}"></script>` :
+  const snippet = banner ? `<script>window.atOptions = ${JSON.stringify({ key: banner.key, format: "iframe", height: banner.height, width: banner.width, params: {} })};</script><script data-cfasync="false" src="https://bauval.org/22/${banner.key}"></script>` :
     size === "native" ? '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/2b20fc20c2daa4f498bcafb77c4cffa2"></script><div id="container-2b20fc20c2daa4f498bcafb77c4cffa2"></div>' :
     size === "social" ? '<script data-cfasync="false" src="https://bauval.org/14/3be48cc7ab4b113c80633068247bca4e"></script>' :
     '<p style="font:14px system-ui;color:#64748b">Sponsored advertisement. Clicking may open a new advertiser window.</p><button type="button" style="padding:10px;font:14px system-ui">Open sponsored advertiser (new window)</button><script data-cfasync="false" src="https://abscloud.org/1/04d041b07be17c13d8e9db6db0ad2981"></script>';
