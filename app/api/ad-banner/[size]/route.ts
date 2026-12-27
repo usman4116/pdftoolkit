@@ -1,3 +1,5 @@
+import { AD_FRAMES_APPROVED } from "@/lib/ad-approval";
+
 export const dynamic = "force-dynamic";
 
 const BANNERS = {
@@ -23,7 +25,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ size
   };
   // Only a same-origin iframe may load the ad. An ordinary direct visit or crawler
   // receives an inert response and cannot start advertising requests.
-  if ((!banner && !special) || request.headers.get("sec-fetch-dest") !== "iframe" ||
+  if (!AD_FRAMES_APPROVED || (!banner && !special) || request.headers.get("sec-fetch-dest") !== "iframe" ||
       request.headers.get("sec-fetch-site") !== "same-origin") {
     return new Response("", { status: 404, headers });
   }

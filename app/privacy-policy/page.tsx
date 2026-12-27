@@ -72,13 +72,13 @@ export default function PrivacyPolicyPage() {
             <h2>3. Optional Third-Party Advertising &amp; Cookies</h2>
           </div>
           <p className="mt-3">
-            PDFToolkit displays Adsterra banner, native and social advertising on public content and PDF tool pages. Banners may appear by default for visitors in Pakistan; visitors in other or unknown regions must opt in before advertising scripts load. You can change your advertising choice in the privacy settings below. The PDF tools remain free and fully available.
+            PDFToolkit offers clearly labeled third-party sponsored links. Banner, native and social advertising are temporarily paused pending provider confirmation. No third-party ad scripts currently load while approved deployment is being reviewed. You can change your advertising choice in the privacy settings below. The PDF tools remain free and fully available.
           </p>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>Adsterra may receive network and device information (such as IP address, browser type,
               and page/referral information), and use cookies or similar technologies for ad delivery
               and measurement. See <a href="https://adsterra.com/cookies/" target="_blank" rel="noopener noreferrer" className="font-semibold text-red-600 underline">Adsterra's cookie policy</a>.</li>
-            <li>Ads run in isolated, sandboxed frames that cannot read the parent page or your uploaded files.
+            <li>If approved, future ad frames must be isolated from the parent page and your uploaded files.
               PDFToolkit does not transmit your PDF documents to its advertising provider.</li>
             <li>Optional sponsored offers and popunder advertisements are clearly labeled and may open a separate advertiser window only after you choose to interact with the sponsored area. They are not download controls, and
               the advertiser may receive network/device information if you choose to open its site.</li>

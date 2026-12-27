@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { AD_FRAMES_APPROVED } from "@/lib/ad-approval";
 
 interface AdSlotProps {
   slotId?: string;
@@ -59,6 +60,14 @@ function getAutoDisplay(): Promise<boolean> {
 export function AdSlot(props: AdSlotProps) {
   const placement = props.slotId && CONTENT_PLACEMENTS[props.slotId];
   if (!placement) return null;
+  if (!AD_FRAMES_APPROVED) {
+    if (!["home-bottom-banner", "blog-bottom-banner", "blog-post-content-banner", "tool-guide-banner"].includes(props.slotId || "")) return null;
+    return <div className="mx-auto my-6 w-full max-w-md rounded-xl border border-slate-200 p-4 text-center text-xs text-slate-500 dark:border-slate-800">
+      <p className="font-medium uppercase tracking-wider">Sponsored offer</p>
+      <p className="mt-1">Optional external advertiser link, unrelated to PDF downloads. The advertiser may collect device or network information when you visit.</p>
+      <a href={SPONSORED_URL} target="_blank" rel="sponsored noopener noreferrer" referrerPolicy="no-referrer" className="mt-2 inline-block font-semibold text-red-700 underline underline-offset-2 dark:text-red-400">View sponsored offer (external site)</a>
+    </div>;
+  }
   return <ContentAd {...props} placement={placement} />;
 }
 
