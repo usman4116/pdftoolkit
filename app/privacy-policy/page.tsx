@@ -72,18 +72,16 @@ export default function PrivacyPolicyPage() {
             <h2>3. Optional Third-Party Advertising &amp; Cookies</h2>
           </div>
           <p className="mt-3">
-            PDFToolkit offers clearly labeled third-party sponsored links. Banner, native and social advertising are temporarily paused pending provider confirmation. No third-party ad scripts currently load while approved deployment is being reviewed. You can change your advertising choice in the privacy settings below. The PDF tools remain free and fully available.
+            PDFToolkit offers clearly labeled third-party sponsored links. Optional standard or native advertising, when enabled, appears only on our standalone public information guides after an explicit choice to allow advertising. No third-party advertising scripts load on PDF file-tool pages. Your PDF tools remain free if you decline. You may change your choice below.
           </p>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>Adsterra may receive network and device information (such as IP address, browser type,
               and page/referral information), and use cookies or similar technologies for ad delivery
               and measurement. See <a href="https://adsterra.com/cookies/" target="_blank" rel="noopener noreferrer" className="font-semibold text-red-600 underline">Adsterra's cookie policy</a>.</li>
-            <li>If approved, future ad frames must be isolated from the parent page and your uploaded files.
-              PDFToolkit does not transmit your PDF documents to its advertising provider.</li>
-            <li>Optional sponsored offers and popunder advertisements are clearly labeled and may open a separate advertiser window only after you choose to interact with the sponsored area. They are not download controls, and
+            <li>Each public information guide is a separate full-document navigation with no file-upload or document-processing controls. PDFToolkit does not send your PDF documents to its advertising provider.</li>
+            <li>Optional sponsored offers are clearly labeled external links and open a separate advertiser site only after you choose to click. They are not download controls, and
               the advertiser may receive network/device information if you choose to open its site.</li>
-            <li>Your advertising preference is stored locally in your browser. You may change it or clear
-              it through your browser settings. Google AdSense verification remains configured, but its
+            <li>Your advertising choice is stored in a first-party preference cookie for up to 30 days. You can change it below or clear it through browser settings. A Global Privacy Control signal disables optional advertising. Google AdSense verification remains configured, but its
               ad-serving script is not active in this version.</li>
           </ul>
           <AdPreferences />

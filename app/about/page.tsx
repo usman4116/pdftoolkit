@@ -78,8 +78,9 @@ export default function AboutPage() {
             Ethical Monetization
           </h2>
           <p className="mt-3">
-            We believe productivity software should be accessible to everyone worldwide. PDFToolkit is supported through non-intrusive Google AdSense advertising placed in clearly labeled, non-obstructive zones. We never lock features behind paywalls or sell user data.
+            We believe productivity software should be accessible to everyone worldwide. PDFToolkit provides free document tools and clearly labeled optional sponsored offers. Optional third-party advertising is limited to public information content after a visitor chooses to allow it. The file tools do not load advertising scripts.
           </p>
+          <p className="mt-3"><a href="/guides/private-pdf-workflow" className="font-semibold text-red-600 underline underline-offset-2 dark:text-red-400">Read our practical guide to private PDF workflows</a> or <a href="/guides/pdf-upload-checklist" className="font-semibold text-red-600 underline underline-offset-2 dark:text-red-400">prepare a PDF for upload</a>.</p>
           <div className="mt-6">
             <Link
               href="/pdf-compressor"

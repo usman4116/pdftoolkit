@@ -316,6 +316,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Practical reading guides are full-document links, never
+          client-side transitions into or out of advertising documents. */}
+      <section className="border-t border-slate-200/80 bg-slate-50/60 py-12 dark:border-slate-800/80 dark:bg-slate-900/40">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Practical PDF guides</h2>
+          <p className="mt-2 text-sm text-slate-500">Learn how to prepare and share documents. Optional advertising may appear on these public reading pages only after you agree to it.</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <a href="/guides/private-pdf-workflow" className="block rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-red-400 dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="font-semibold text-slate-900 dark:text-white">Private PDF workflow guide</h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500">Choose the right tool and review sensitive documents before sharing.</p>
+              <span className="mt-3 inline-block text-xs font-semibold text-red-600 dark:text-red-400">Read the guide →</span>
+            </a>
+            <a href="/guides/pdf-upload-checklist" className="block rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-red-400 dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="font-semibold text-slate-900 dark:text-white">PDF upload checklist</h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500">Check file type, page order, size limits and readability before submitting.</p>
+              <span className="mt-3 inline-block text-xs font-semibold text-red-600 dark:text-red-400">Read the guide →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Homepage FAQ Section */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FaqSection faqs={homeFaqs} />

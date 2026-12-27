@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { AdRailLayout } from "@/components/layout/AdRailLayout";
 import { Footer } from "@/components/layout/Footer";
+import { SiteAdConsent } from "@/components/layout/AdPreferences";
 import {
   SITE_NAME,
   SITE_TAGLINE,
@@ -145,6 +146,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased selection:bg-red-600 selection:text-white dark:bg-slate-950 dark:text-slate-100">
         <Navbar />
+        <SiteAdConsent />
         <AdRailLayout>{children}</AdRailLayout>
         <Footer />
       </body>

@@ -122,6 +122,8 @@ export function Footer() {
               <li><Link href="/contact" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Contact & Support</Link></li>
               <li><Link href="/privacy-policy" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Privacy Policy</Link></li>
               <li><Link href="/terms" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Terms of Service</Link></li>
+              <li><a href="/guides/private-pdf-workflow" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Private PDF Workflow Guide</a></li>
+              <li><a href="/guides/pdf-upload-checklist" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">PDF Upload Checklist</a></li>
               <li><Link href="/blog" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Guides & Articles</Link></li>
             </ul>
           </div>
