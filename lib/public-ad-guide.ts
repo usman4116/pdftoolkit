@@ -22,14 +22,12 @@ function consentBlock(request: Request, guide: PublicAdGuide): string {
   const choice = getAdConsent(request);
   const gpc = hasPrivacySignal(request);
   const enabled = directAdsEnabled();
-  const showAd = enabled && choice === "allow" && !gpc;
-  return `<section class="advertising" aria-label="Optional advertising" id="advertising">
-    <h2>Optional advertising</h2>
-    <p>Adsterra may use cookies and receive your IP address, browser, device and page information to serve or measure ads. This guide has no file uploads or editing controls. All PDF tools remain free if you decline. Read our <a href="/privacy-policy">privacy policy</a> and <a href="https://adsterra.com/cookies/" rel="noopener noreferrer">Adsterra’s cookie policy</a>.</p>
-    ${gpc ? '<p role="status">Your browser privacy signal is active. Advertising is disabled.</p>' :
-      `<p role="status">${choice === "allow" ? "You allowed optional advertising." : choice === "decline" ? "You declined optional advertising." : "No advertising preference has been saved."}${!enabled ? " Direct advertising is currently paused." : ""}</p>
-      <form method="post" action="${guide.path}">${choice === "allow" ? "" : '<button type="submit" name="choice" value="allow">Allow optional advertising</button>'}<button type="submit" name="choice" value="decline"${choice === "decline" ? " disabled" : ""}>Decline optional advertising</button></form>`}
-    ${showAd ? `<div class="advertisement" aria-label="Advertisement"><p class="label">Advertisement</p>${guide.tag}</div>` : ""}
+  const settings = `<a href="/privacy-policy#advertising-preferences">Privacy &amp; advertising preferences</a>`;
+  if (gpc || choice === "decline" || !enabled) return `<p class="ad-settings" id="advertising">${gpc ? "Advertising is disabled by your browser privacy signal." : !enabled ? "Advertising is currently paused." : ""} ${settings}</p>`;
+  if (choice === "allow") return `<section class="advertisement" aria-label="Advertisement" id="advertising"><p class="label">Advertisement</p>${guide.tag}<p class="ad-settings">${settings}</p></section>`;
+  return `<section class="advertising" aria-label="Privacy choices" id="advertising">
+    <h2>Privacy choices</h2><p>Adsterra may use cookies and receive your IP address, browser, device and page information to serve or measure ads. All PDF tools remain free if you decline. Read our <a href="/privacy-policy">privacy policy</a> and <a href="https://adsterra.com/cookies/" rel="noopener noreferrer">Adsterra’s cookie policy</a>.</p>
+    <form method="post" action="${guide.path}"><button type="submit" name="choice" value="allow">Allow advertising</button><button type="submit" name="choice" value="decline">Continue without ads</button></form>
   </section>`;
 }
 
@@ -60,7 +58,7 @@ form{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}button{font:inherit;fo
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:380px){.advertising{margin-inline:-1rem;padding-inline:.25rem}}
 .advertisement{margin-top:1.5rem}.label{color:var(--muted);font-size:.68rem}.advertisement .label{margin-bottom:.4rem}
-footer p{font-size:.8rem}
+.ad-settings,footer p{font-size:.8rem}
 </style></head><body>
 <header><div><a class="brand" href="/">PDFToolkit</a><nav aria-label="Primary"><a href="/">All PDF tools</a><a href="/about">About</a><a href="/blog">Guides</a><a href="/privacy-policy">Privacy</a></nav></div></header>
 <main><article>

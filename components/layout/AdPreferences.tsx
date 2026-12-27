@@ -53,22 +53,22 @@ function useAdPreferences() {
   return { status, busy, error, privacySignal: gpc || status?.privacySignal === true, choose };
 }
 
-const explanation = "Optional Adsterra advertisements on our public content guides may use cookies and receive browser, device, network and page information. No ad scripts run on PDF editing, upload or download pages. All PDF tools work whether you allow or decline.";
+const explanation = "Adsterra advertisements on our public content guides may use cookies and receive browser, device, network and page information. No ad scripts run on PDF editing, upload or download pages. All PDF tools work whether you allow or decline.";
 
 export function SiteAdConsent() {
   const { status, busy, error, privacySignal, choose } = useAdPreferences();
-  if (status?.choice && !privacySignal && !error) return null;
+  if (privacySignal || (!status && !error) || status?.choice) return null;
   return (
     <section aria-label="Cookie and advertising choices" className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          {privacySignal ? "Your browser privacy signal is active. Optional advertising is disabled." : explanation}
+          {privacySignal ? "Your browser privacy signal disables advertising." : explanation}
           {" "}<a href="/privacy-policy#advertising-preferences" className="underline underline-offset-2">Privacy and cookie settings</a>.
-          {error && <span role="status"> Preference could not be saved; optional advertising remains off unless you have already agreed in this browser.</span>}
+          {error && <span role="status"> Preference could not be saved; advertising remains off unless you have already agreed in this browser.</span>}
         </p>
         {!privacySignal && <div className="flex shrink-0 flex-wrap gap-2">
-          <button disabled={!status || busy} onClick={() => choose("allow")} className="rounded-lg border border-slate-400 px-3 py-2 font-medium">Allow optional advertising</button>
-          <button disabled={!status || busy} onClick={() => choose("decline")} className="rounded-lg border border-slate-400 px-3 py-2 font-medium">Decline optional advertising</button>
+          <button disabled={!status || busy} onClick={() => choose("allow")} className="rounded-lg border border-slate-400 px-3 py-2 font-medium">Allow advertising</button>
+          <button disabled={!status || busy} onClick={() => choose("decline")} className="rounded-lg border border-slate-400 px-3 py-2 font-medium">Continue without ads</button>
         </div>}
       </div>
     </section>
@@ -82,17 +82,17 @@ export function AdPreferences() {
       <h3 className="text-sm font-semibold">Advertising preferences</h3>
       <p className="mt-2 text-xs">{explanation}</p>
       <p className="mt-2 text-xs" aria-live="polite">
-        {privacySignal ? "Your browser privacy signal disables optional advertising."
+        {privacySignal ? "Your browser privacy signal disables advertising."
           : error ? "Unable to save or read your preference."
           : !status ? "Checking advertising preference…"
-          : status.choice === "allow" ? "You allowed optional advertising."
-          : status.choice === "decline" ? "You declined optional advertising."
+          : status.choice === "allow" ? "Advertising is allowed."
+          : status.choice === "decline" ? "Advertising is disabled."
           : "No explicit advertising preference is saved."}
         {status && !status.enabled && " Direct advertising is currently paused."}
       </p>
       {!privacySignal && <div className="mt-3 flex flex-wrap gap-2">
-        <button disabled={!status || busy} type="button" onClick={() => choose("allow")} className="rounded-lg border border-slate-400 px-3 py-2 text-xs">Allow optional advertising</button>
-        <button disabled={!status || busy} type="button" onClick={() => choose("decline")} className="rounded-lg border border-slate-400 px-3 py-2 text-xs">Decline optional advertising</button>
+        <button disabled={!status || busy} type="button" onClick={() => choose("allow")} className="rounded-lg border border-slate-400 px-3 py-2 text-xs">Allow advertising</button>
+        <button disabled={!status || busy} type="button" onClick={() => choose("decline")} className="rounded-lg border border-slate-400 px-3 py-2 text-xs">Continue without ads</button>
       </div>}
     </section>
   );
