@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { CheckCircle, ShieldCheck, Zap, Laptop, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { ToolItem } from "@/lib/tools-data";
 
@@ -24,7 +24,7 @@ export function SeoContent({ tool, relatedTools = [] }: SeoContentProps) {
             </h2>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-slate-500">
-            Follow these simple steps to process your document with maximum privacy and speed:
+            Choose your file, check the options and review the result.
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {tool.howToSteps.map((step, idx) => (
@@ -43,54 +43,23 @@ export function SeoContent({ tool, relatedTools = [] }: SeoContentProps) {
           </div>
         </section>
 
-        {/* Feature highlight grid */}
-        <section className="rounded-3xl border border-slate-200/80 bg-slate-50/50 p-6 sm:p-8 dark:border-slate-800/80 dark:bg-slate-900/30">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            Why Use PDFToolkit for {tool.name}?
-          </h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            <div className="space-y-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                100% Privacy Guarantee
-              </h3>
-              <p className="text-xs leading-relaxed text-slate-500">
-                Your file is never uploaded to remote servers. The algorithm runs locally in your browser memory via WebAssembly.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400">
-                <Zap className="h-5 w-5" />
-              </div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                Instant Processing
-              </h3>
-              <p className="text-xs leading-relaxed text-slate-500">
-                Skip long server queues and network bottlenecks. Documents are rendered and transformed at client-side hardware speeds.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400">
-                <Laptop className="h-5 w-5" />
-              </div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                Universal Compatibility
-              </h3>
-              <p className="text-xs leading-relaxed text-slate-500">
-                Works seamlessly on Google Chrome, Apple Safari, Firefox, and Microsoft Edge across Windows, macOS, Linux, and iOS.
-              </p>
-            </div>
-          </div>
-        </section>
+        {tool.example && (
+          <section>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              {tool.example.heading}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {tool.example.body}
+            </p>
+          </section>
+        )}
 
         {/* Related tools */}
         {relatedTools.length > 0 && (
           <section>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Related PDF Utilities
-            </h3>
+            </h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {relatedTools.map((rel) => (
                 <Link

@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { FileType, Download, CheckCircle2, RefreshCw, Sparkles } from "lucide-react";
 import { FileUploader } from "@/components/uploader/FileUploader";
 import { PdfPreview } from "@/components/preview/PdfPreview";
-import { wordToPdfDoc } from "@/lib/word/docx-handler";
 import { downloadBlob } from "@/lib/utils";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { FaqSection } from "@/components/common/FaqSection";
@@ -28,6 +27,7 @@ export default function WordToPdfPage() {
 
     setIsConverting(true);
     try {
+      const { wordToPdfDoc } = await import("@/lib/word/docx-handler");
       const bytes = await wordToPdfDoc(file);
       setPdfBytes(bytes);
       confetti({ particleCount: 50, spread: 65 });
@@ -82,7 +82,7 @@ export default function WordToPdfPage() {
           Convert Word to PDF Online (.docx)
         </h1>
         <p className="mx-auto mt-2 max-w-2xl text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-          Convert Microsoft Word (.docx) files into clean, universal, standardized PDF documents with zero external software required.
+          Convert text from a Word (.docx) file into a simple PDF. The output uses a standard font and page size.
         </p>
       </div>
 

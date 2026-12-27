@@ -5,7 +5,7 @@ import { RelatedPdfGuides } from "@/components/common/RelatedPdfGuides";
 
 const tool = getToolByHref("/pdf-compressor")!;
 export const metadata = generateToolMetadata(
-  "Compress PDF Online – Free PDF Compressor",
+  "Compress PDF Online to a Target Size",
   tool.seoDescription,
   tool.href,
   tool.keywords,

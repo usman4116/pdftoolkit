@@ -27,7 +27,7 @@ export default function PdfConverterHubPage() {
   const conversionPairs = [
     {
       title: "PDF to Word (.docx)",
-      description: "Extract text and structured paragraphs into editable Microsoft Word documents.",
+      description: "Export selectable PDF text to an editable Word document.",
       href: "/pdf-to-word",
       icon: <FileText className="h-6 w-6 text-blue-600" />,
       from: "PDF",
@@ -35,7 +35,7 @@ export default function PdfConverterHubPage() {
     },
     {
       title: "Word to PDF",
-      description: "Convert DOCX files into standardized, universal PDF documents.",
+      description: "Turn DOCX text into a simple paginated PDF.",
       href: "/word-to-pdf",
       icon: <FileType className="h-6 w-6 text-teal-600" />,
       from: "DOCX",
@@ -59,7 +59,7 @@ export default function PdfConverterHubPage() {
     },
     {
       title: "PDF to Text",
-      description: "Extract raw, selectable text streams from any PDF instantly.",
+      description: "Copy selectable text from PDF pages or download a TXT file.",
       href: "/pdf-extract-text",
       icon: <FileCode className="h-6 w-6 text-sky-600" />,
       from: "PDF",
@@ -108,7 +108,7 @@ export default function PdfConverterHubPage() {
           PDF Converter Hub
         </h1>
         <p className="mx-auto mt-2 max-w-2xl text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-          Convert to and from PDF format with zero file size limits, watermark-free downloads, and 100% private browser processing.
+          Choose the converter that matches your source file and the output you need. Each tool lists its supported formats and file limits.
         </p>
       </div>
 

@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { FileText, Download, CheckCircle2, RefreshCw, Sparkles } from "lucide-react";
 import { FileUploader } from "@/components/uploader/FileUploader";
 import { PdfPreview } from "@/components/preview/PdfPreview";
-import { pdfToWordDocx } from "@/lib/word/docx-handler";
 import { downloadBlob } from "@/lib/utils";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { FaqSection } from "@/components/common/FaqSection";
@@ -31,6 +30,7 @@ export default function PdfToWordPage() {
     setProgress(20);
 
     try {
+      const { pdfToWordDocx } = await import("@/lib/word/docx-handler");
       const blob = await pdfToWordDocx(file, (cur, tot) => {
         setProgress(Math.round((cur / tot) * 100));
       });
@@ -88,7 +88,7 @@ export default function PdfToWordPage() {
           Convert PDF to Word Online (.docx)
         </h1>
         <p className="mx-auto mt-2 max-w-2xl text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-          Extract text and layout from PDF files directly into fully editable Microsoft Word (.docx) documents.
+          Extract selectable PDF text into an editable Word (.docx) document. For scanned pages, use the <a className="underline" href="/pdf-ocr">PDF OCR tool</a>.
         </p>
       </div>
 

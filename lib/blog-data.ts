@@ -107,7 +107,7 @@ Converting your pictures into a single, cohesive PDF document provides:
   {
     slug: "how-to-convert-word-to-pdf",
     title: "How to Convert Microsoft Word (.docx) to PDF Safely",
-    excerpt: "Preserve fonts, spacing, and layout across any device by converting Word documents to PDF.",
+    excerpt: "Choose between a plain-text DOCX-to-PDF conversion and exporting from your editor to preserve the original layout.",
     publishedAt: "2026-02-12",
     readTime: "4 min read",
     category: "Convert",
@@ -127,8 +127,8 @@ Converting to PDF "freezes" your visual presentation so everyone sees exactly wh
 
 With [Word to PDF](/word-to-pdf), you don't even need Microsoft Office installed:
 - Upload your \`.docx\` document.
-- Our document parser extracts paragraphs, tables, bold styling, and headings.
-- Download a standardized, vector-crisp PDF ready for distribution.`
+- The converter extracts text and lays it out in a simple PDF using standard typography.
+- Download and review the output. If you need to preserve tables, images, styles or page breaks, use the export option in the original editor.`
   },
   {
     slug: "how-ocr-works",

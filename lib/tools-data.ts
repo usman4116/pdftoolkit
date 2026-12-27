@@ -14,6 +14,7 @@ export interface ToolItem {
   keywords: string[];
   faqs: { question: string; answer: string }[];
   howToSteps: string[];
+  example?: { heading: string; body: string };
 }
 
 export const TOOLS: ToolItem[] = [
@@ -25,11 +26,12 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-compressor",
+    example: { heading: "Example: compress a PDF for a 2 MB upload limit", body: "Choose Target Size and enter 2 MB. After compression, check the reported size and zoom in on small print. Keep the original if the compressed copy needs to be searchable or suitable for print." },
     name: "PDF Compressor",
     href: "/pdf-compressor",
     category: "Compress",
-    description: "Compress PDF files online to exact target sizes (e.g. 2MB, 500KB) with quality controls.",
-    tagline: "Reduce PDF file size without sacrificing clarity.",
+    description: "Reduce PDF size with presets or a custom file-size target, such as 2 MB or 500 KB.",
+    tagline: "Reduce PDF file size and check readability before downloading.",
     iconName: "FileDown",
     popular: true,
     acceptedTypes: [".pdf", "application/pdf"],
@@ -47,7 +49,7 @@ export const TOOLS: ToolItem[] = [
     faqs: [
       {
         question: "How does the Target Size compression work?",
-        answer: "Our intelligent multi-pass algorithm analyzes your PDF's embedded imagery and vector streams, calculating calibrated DPI and JPEG compression factors to land as close as technically possible to your desired target size."
+        answer: "The tool first tries to optimize the PDF structure. If needed, it renders pages as images at several quality and resolution settings. Check the result against your upload limit because some documents cannot reach the target."
       },
       {
         question: "Are my files uploaded to an external server?",
@@ -55,12 +57,13 @@ export const TOOLS: ToolItem[] = [
       },
       {
         question: "Will compression reduce text sharpness?",
-        answer: "PDFToolkit preserves all native vector text and typography. Image-heavy elements are intelligently downsampled, keeping text razor-sharp for reading and printing."
+        answer: "When compression renders pages as images, text can lose selectability and fine print can become harder to read. Check the preview at the size people will read it."
       }
     ]
   },
   {
     id: "pdf-merge",
+    example: { heading: "Example: combine an application and its supporting files", body: "Add the main form first, then the attachments. Arrange the files in the order the recipient should read them and check the combined preview before downloading." },
     name: "Merge PDF",
     href: "/pdf-merge",
     category: "Organize",
@@ -92,6 +95,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-split",
+    example: { heading: "Example: split out pages for a reviewer", body: "Enter 1–3 and 8 as page selections using the range input format shown above. Check whether you need one combined selection or separate files before downloading." },
     name: "Split PDF",
     href: "/pdf-split",
     category: "Organize",
@@ -123,6 +127,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-editor",
+    example: { heading: "Example: annotate a review copy", body: "Highlight the passage you want to discuss and place a text note beside it. Download a copy and reopen it to check the position of the annotations." },
     name: "PDF Editor",
     href: "/pdf-editor",
     category: "Edit",
@@ -155,6 +160,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-ocr",
+    example: { heading: "Example: turn a scanned letter into editable text", body: "Select the language of the letter and run OCR. Review names, dates and similar-looking characters such as O and 0 before exporting. For a PDF with selectable text, use Extract Text from PDF." },
     name: "PDF OCR",
     href: "/pdf-ocr",
     category: "OCR",
@@ -186,6 +192,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-to-jpg",
+    example: { heading: "Example: export pages for a slide deck", body: "Select JPG at 150 DPI for a compact screen preview, or try 300 DPI when fine print matters. Download one page or use the ZIP for a multi-page document." },
     name: "PDF to JPG",
     href: "/pdf-to-jpg",
     category: "Images",
@@ -213,6 +220,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "jpg-to-pdf",
+    example: { heading: "Example: combine photographed receipts", body: "Add the images, review their sequence, and choose a page size and margins for the intended use. Open the saved PDF and check that totals are legible." },
     name: "JPG to PDF",
     href: "/jpg-to-pdf",
     category: "Images",
@@ -240,6 +248,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-to-word",
+    example: { heading: "Example: reuse text from a report in Word", body: "Select a sentence in the original PDF first. If it can be highlighted as text, convert the file to DOCX and check the reading order of columns. If the page is a scan, use PDF OCR and export its recognized text to Word." },
     name: "PDF to Word",
     href: "/pdf-to-word",
     category: "Convert",
@@ -250,23 +259,24 @@ export const TOOLS: ToolItem[] = [
     acceptedTypes: [".pdf", "application/pdf"],
     maxFileSizeMB: 80,
     seoTitle: "Convert PDF to Word Online – Free PDF to DOCX Converter",
-    seoDescription: "Convert PDF documents to editable Microsoft Word (.docx) files for free. Fast text extraction with layout preservation, OCR fallback for scanned docs, and instant browser downloads.",
+    seoDescription: "Extract selectable PDF text to an editable Word DOCX with page labels. Use PDF OCR for scans. Images, table structure and exact layout are outside this converter’s scope.",
     keywords: ["pdf to word", "pdf to docx", "convert pdf to editable word", "free pdf to docx converter"],
     howToSteps: [
       "Upload your PDF document.",
-      "Review the document preview and select conversion mode (Standard Text or Scanned OCR).",
+      "Check that the PDF has selectable text. For image-only scans, open PDF OCR.",
       "Click 'Convert to Word'.",
       "Download your editable Microsoft Word (.docx) file."
     ],
     faqs: [
       {
         question: "Will the generated Word document be fully editable?",
-        answer: "Yes! Text paragraphs, headings, and tables are structured cleanly into genuine Word (.docx) elements compatible with Microsoft Word, Google Docs, and LibreOffice."
+        answer: "You can edit the extracted text in Word or another DOCX editor. The converter groups lines under page markers. Check reading order in multi-column pages and recreate tables or images as needed."
       }
     ]
   },
   {
     id: "word-to-pdf",
+    example: { heading: "Example: create a simple PDF from a text draft", body: "Choose a DOCX with the text you need and download the PDF. If the document depends on exact layout, such as a résumé or a designed brochure, use the PDF export in your original editor." },
     name: "Word to PDF",
     href: "/word-to-pdf",
     category: "Convert",
@@ -277,39 +287,40 @@ export const TOOLS: ToolItem[] = [
     acceptedTypes: [".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
     maxFileSizeMB: 50,
     seoTitle: "Convert Word to PDF Online – Free DOCX to PDF",
-    seoDescription: "Convert Microsoft Word documents (.docx) into universal PDF files online. Preserves headings, styling, typography, and page structure directly in your browser.",
+    seoDescription: "Convert Word DOCX text into a simple paginated PDF in your browser. For the original fonts, images or page layout, export to PDF from your word processor.",
     keywords: ["word to pdf", "convert docx to pdf", "word document to pdf", "free word to pdf"],
     howToSteps: [
       "Upload your Microsoft Word (.docx) file.",
-      "Preview the rendered document layout.",
+      "Choose a DOCX file containing text you want to share in a simple PDF.",
       "Click 'Convert to PDF'.",
       "Download your standardized PDF ready for printing or sharing."
     ],
     faqs: [
       {
         question: "Does this require Microsoft Office to be installed?",
-        answer: "No. The document is parsed and rendered directly using modern browser document engines with zero external software needed."
+        answer: "You can convert DOCX text in the browser without installing Office. The output uses a standard page size and font. Check the result if your document uses tables, images, custom fonts or characters the output font cannot display."
       }
     ]
   },
   {
     id: "pdf-converter",
+    example: { heading: "Which PDF conversion should you choose?", body: "Use PDF to JPG when you need a picture of each page. For editable words, use PDF to Word on selectable text or PDF OCR on scans. Use JPG to PDF when you need to combine several photos into one document." },
     name: "PDF Converter Hub",
     href: "/pdf-converter",
     category: "Convert",
     description: "All-in-one conversion center between PDF, Word, Images, and Text.",
-    tagline: "Convert to and from PDF in any format with one click.",
+    tagline: "Choose a converter for PDF, DOCX, JPG, PNG or text.",
     iconName: "ArrowLeftRight",
     popular: false,
     acceptedTypes: [".pdf", ".docx", ".jpg", ".jpeg", ".png"],
     maxFileSizeMB: 80,
-    seoTitle: "All-in-One Online PDF Converter – Convert Anything to PDF",
-    seoDescription: "The ultimate PDF conversion hub. Convert PDF to Word, JPG, PNG, Text, or convert Word and images to PDF with high fidelity and zero software required.",
+    seoTitle: "Online PDF Converter Hub",
+    seoDescription: "Choose a PDF converter for images, editable DOCX text or TXT, or create a PDF from DOCX text and supported images. Use OCR for image-only scans.",
     keywords: ["pdf converter", "convert to pdf", "pdf to image", "pdf to docx hub"],
     howToSteps: [
       "Select the conversion mode you need (e.g., PDF to Word, JPG to PDF).",
       "Upload your source files.",
-      "Customize formatting and resolution options.",
+      "Review the options and supported formats on the converter you chose.",
       "Download your converted files instantly."
     ],
     faqs: [
@@ -321,6 +332,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-rotate",
+    example: { heading: "Example: fix one sideways page", body: "Preview the thumbnails and rotate the sideways page only. Reopen the downloaded PDF and confirm the corrected page is upright." },
     name: "Rotate PDF",
     href: "/pdf-rotate",
     category: "Organize",
@@ -348,6 +360,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-watermark",
+    example: { heading: "Example: mark a draft for internal review", body: "Add “DRAFT” as a text watermark and preview placement and transparency on a busy page before downloading." },
     name: "Watermark PDF",
     href: "/pdf-watermark",
     category: "Security",
@@ -376,6 +389,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-pages",
+    example: { heading: "Example: put a cover sheet back at the front", body: "Drag the cover thumbnail into the first position, remove any blank pages and verify the remaining order before saving the revised PDF." },
     name: "Organize PDF Pages",
     href: "/pdf-pages",
     category: "Organize",
@@ -396,13 +410,14 @@ export const TOOLS: ToolItem[] = [
     ],
     faqs: [
       {
-        question: "Can I delete multiple pages at once?",
-        answer: "Yes, you can click the trash icon on any page card to mark it for removal before saving."
+        question: "How do I remove several pages?",
+        answer: "Use the trash control on each unwanted page, then review the order of the remaining thumbnails before saving a new copy."
       }
     ]
   },
   {
     id: "pdf-sign",
+    example: { heading: "Example: place a signature on a form", body: "Choose your signature style, place it in the signature box and check the page and position in the downloaded PDF. Use the recipient’s signing platform if they require a certificate-based signature." },
     name: "Sign PDF",
     href: "/pdf-sign",
     category: "Security",
@@ -458,6 +473,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-protect",
+    example: { heading: "Example: require a password to open a PDF", body: "Set a document-open password and confirm that the downloaded copy prompts for it. Share the password separately with the people who need access." },
     name: "Protect PDF",
     href: "/pdf-protect",
     category: "Security",
@@ -485,6 +501,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "pdf-repair",
+    example: { heading: "Example: check a recovered document", body: "Try an unencrypted damaged PDF and compare the recovered page count with what you expect. Check the pages visually before sending the recovered copy." },
     name: "Repair PDF",
     href: "/pdf-repair",
     category: "Organize",
@@ -506,12 +523,13 @@ export const TOOLS: ToolItem[] = [
     faqs: [
       {
         question: "Can every broken PDF be repaired?",
-        answer: "If the underlying data stream is completely wiped or truncated to zero bytes, reconstruction is impossible. However, if structural cross-reference tables or headers are damaged while page content remains, PDFToolkit will successfully recover the document."
+        answer: "Recovery depends on whether the parser can still read intact pages. Keep the original and compare the recovered file against it before relying on the result."
       }
     ]
   },
   {
     id: "pdf-crop",
+    example: { heading: "Example: trim wide margins on selected pages", body: "Draw the crop box around the text, then apply it to the required pages. Preview pages with headers and footnotes so they stay inside the visible area." },
     name: "Crop PDF",
     href: "/pdf-crop",
     category: "Edit",
@@ -533,23 +551,24 @@ export const TOOLS: ToolItem[] = [
     faqs: [
       {
         question: "Does cropping delete the underlying text?",
-        answer: "PDFToolkit modifies the official PDF `CropBox` and `MediaBox` parameters, neatly hiding unwanted margins without corrupting the underlying vector content."
+        answer: "Cropping changes the visible page boundaries. Text or artwork outside the crop can remain in the file. Use a dedicated redaction workflow if you need to remove sensitive content."
       }
     ]
   },
   {
     id: "pdf-extract-text",
+    example: { heading: "Example: copy a quote from a PDF report", body: "Test text selection on the original page and extract the document to TXT. Compare the extracted passage against the PDF because columns and line breaks may appear in a different order." },
     name: "Extract Text from PDF",
     href: "/pdf-extract-text",
     category: "Convert",
-    description: "Extract raw, unformatted text streams from any PDF instantly.",
-    tagline: "Extract text from any PDF document page by page in one click.",
+    description: "Extract selectable text from PDF pages into plain text.",
+    tagline: "Copy or download selectable text from each PDF page.",
     iconName: "FileCode",
     popular: false,
     acceptedTypes: [".pdf", "application/pdf"],
     maxFileSizeMB: 80,
     seoTitle: "Extract Text from PDF Online – Free Text Extractor",
-    seoDescription: "Instantly extract all readable text from any PDF document online. Copy text with one click or export to a clean TXT file directly in your browser.",
+    seoDescription: "Extract selectable text from PDF pages in your browser. Copy the result or download a TXT file. Use PDF OCR for pages that contain only scanned images.",
     keywords: ["extract text from pdf", "pdf text extractor", "copy text from pdf", "pdf to txt"],
     howToSteps: [
       "Upload your PDF document.",
