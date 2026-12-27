@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Calendar, Clock, ArrowLeft, ArrowRight, Sparkles, User } from "lucide-react";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog-data";
-import { SITE_NAME, SITE_URL } from "@/lib/seo/metadata";
+import { SITE_NAME, SITE_URL, PUBLISHER_ID, generateBreadcrumbJsonLd } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/layout/AdSlot";
 
 interface Props {
@@ -23,13 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/blog/${slug}`;
 
   return {
-    title: `${post.title} | ${SITE_NAME}`,
+    title: { absolute: `${post.title} | ${SITE_NAME}` },
     description: post.excerpt,
+    keywords: [post.category, SITE_NAME],
     alternates: { canonical: url },
     openGraph: {
-      title: post.title,
+      title: `${post.title} | ${SITE_NAME}`,
       description: post.excerpt,
       url,
+      siteName: SITE_NAME,
       type: "article",
       publishedTime: post.publishedAt,
       authors: [post.author],
@@ -61,9 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
       name: post.author,
     },
     publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
+      "@id": PUBLISHER_ID,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -71,7 +71,14 @@ export default async function BlogPostPage({ params }: Props) {
     },
   };
 
-  const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug)
+    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+    .slice(0, 3);
+  const breadcrumbSchema = generateBreadcrumbJsonLd([
+    { name: "Home", item: "/" },
+    { name: "Blog", item: "/blog" },
+    { name: post.title, item: `/blog/${post.slug}` },
+  ]);
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
@@ -79,6 +86,8 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Top Breadcrumb */}
       <div className="mb-6 flex items-center gap-2 text-xs font-semibold text-slate-500">
@@ -158,7 +167,10 @@ export default async function BlogPostPage({ params }: Props) {
           }
           return (
             <p key={idx} className="my-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              {paragraph}
+              {paragraph.split(/(\[[^\]]+\]\(\/[a-z0-9/-]+\))/g).map((part, partIndex) => {
+                const link = part.match(/^\[([^\]]+)\]\((\/[a-z0-9/-]+)\)$/);
+                return link ? <Link key={partIndex} href={link[2]} className="font-semibold text-red-600 underline underline-offset-2 dark:text-red-400">{link[1]}</Link> : part;
+              })}
             </p>
           );
         })}

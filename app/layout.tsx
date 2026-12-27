@@ -7,6 +7,8 @@ import {
   SITE_NAME,
   SITE_TAGLINE,
   SITE_URL,
+  PARENT_SITE_URL,
+  PUBLISHER_ID,
   GLOBAL_PDF_KEYWORDS,
   ADSENSE_CLIENT,
   generateSiteNavigationJsonLd,
@@ -30,15 +32,15 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    default: `${SITE_NAME} — ${SITE_TAGLINE} by AetherSync`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
     "Free, fast, and 100% private online PDF tools. Compress, convert, edit, merge, split, OCR, and sign PDF documents directly in your web browser with zero server uploads.",
   keywords: GLOBAL_PDF_KEYWORDS,
   authors: [{ name: "PDFToolkit Team" }],
-  creator: "PDFToolkit",
-  publisher: "PDFToolkit",
+  creator: SITE_NAME,
+  publisher: "AetherSync",
   robots: {
     index: true,
     follow: true,
@@ -74,21 +76,25 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
-    url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
+    alternateName: ["PDF Toolkit", "AetherSync PDF Toolkit"],
+    url: `${SITE_URL}/`,
+    publisher: { "@id": PUBLISHER_ID },
   };
 
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": PUBLISHER_ID,
     name: SITE_NAME,
-    url: SITE_URL,
-    logo: `${SITE_URL}/icon.png`,
+    url: `${SITE_URL}/`,
+    parentOrganization: {
+      "@type": "Organization",
+      name: "AetherSync",
+      url: PARENT_SITE_URL,
+    },
+    logo: `${SITE_URL}/icon`,
     description:
       "PDFToolkit offers free, private, browser-based PDF tools to compress, convert, edit, merge, split, OCR, and sign PDF documents.",
   };

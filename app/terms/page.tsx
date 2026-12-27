@@ -4,7 +4,7 @@ import { generateToolMetadata } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/layout/AdSlot";
 
 export const metadata = generateToolMetadata(
-  "Terms of Service — PDFToolkit",
+  "Terms of Service",
   "Review the terms and conditions for using PDFToolkit's free browser-based PDF utilities.",
   "/terms",
   ["terms of service", "user agreement", "pdftoolkit terms"]

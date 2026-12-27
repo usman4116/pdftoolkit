@@ -63,6 +63,7 @@ export function Footer() {
             <p className="mt-3 text-xs leading-relaxed text-slate-500">
               The modern, privacy-first PDF utility suite designed for speed, security, and simplicity. Manipulate, compress, convert, and sign PDF documents directly on your device.
             </p>
+            <p className="mt-3 text-xs text-slate-500">A product by <a href="https://www.theaethersync.com/" className="font-semibold text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">AetherSync</a>.</p>
           </div>
 
           {/* Popular Tools */}
@@ -89,6 +90,7 @@ export function Footer() {
               <li><Link href="/word-to-pdf" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Word to PDF</Link></li>
               <li><Link href="/pdf-to-jpg" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">PDF to JPG</Link></li>
               <li><Link href="/jpg-to-pdf" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">JPG to PDF</Link></li>
+              <li><Link href="/pdf-extract-text" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Extract Text from PDF</Link></li>
               <li><Link href="/pdf-converter" className="text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Converter Hub</Link></li>
             </ul>
           </div>

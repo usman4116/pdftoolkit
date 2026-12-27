@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/layout/AdSlot";
 
 export const metadata = generateToolMetadata(
-  "About PDFToolkit — The Privacy-First PDF Suite",
-  "Learn about PDFToolkit's mission to make PDF processing free, lightning fast, and 100% private through browser-side WebAssembly technology.",
+  "About Our Privacy-First PDF Tools",
+  "Discover PDFToolkit by AetherSync: free browser-based PDF utilities for compression, editing, conversion and document management.",
   "/about",
   ["about pdftoolkit", "private pdf tools", "client side pdf processing"]
 );

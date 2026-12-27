@@ -4,7 +4,7 @@ import { generateToolMetadata } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/layout/AdSlot";
 
 export const metadata = generateToolMetadata(
-  "Privacy Policy — How We Protect Your Documents",
+  "Privacy Policy",
   "Learn how PDFToolkit protects your personal documents through client-side WebAssembly processing. We never store, log, or sell your files.",
   "/privacy-policy",
   ["privacy policy", "pdf privacy", "secure pdf processing"]
