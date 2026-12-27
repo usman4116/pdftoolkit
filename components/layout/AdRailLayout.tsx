@@ -8,6 +8,8 @@ import { TOOLS } from "@/lib/tools-data";
 const toolPaths = new Set(TOOLS.map(tool => tool.href));
 export function AdRailLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const sensitive = pathname === "/bank-statement-to-csv" || pathname === "/pdf-extract-tables";
+  if (sensitive) return <main className="flex-1 min-w-0">{children}</main>;
   const hasRails = pathname === "/" || pathname === "/about" || pathname === "/blog" ||
     pathname.startsWith("/blog/") || toolPaths.has(pathname);
   if (!AD_FRAMES_APPROVED || !hasRails) return <main className="flex-1 min-w-0">{children}</main>;
