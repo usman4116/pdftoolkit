@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="mx-auto mt-2 max-w-xl text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-          Last Updated: March 2026. Your privacy is not an afterthought; it is the core design principle of PDFToolkit.
+          Last Updated: December 2026. Your privacy is not an afterthought; it is the core design principle of PDFToolkit.
         </p>
       </div>
 
@@ -68,29 +68,22 @@ export default function PrivacyPolicyPage() {
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-8">
           <div className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
             <Server className="h-5 w-5 text-amber-600" />
-            <h2>3. Third-Party Advertising & Cookies (Google AdSense)</h2>
+            <h2>3. Optional Third-Party Advertising &amp; Cookies</h2>
           </div>
           <p className="mt-3">
-            PDFToolkit is funded through advertising served by Google AdSense:
+            PDFToolkit uses optional Adsterra banner advertising on the homepage and public guides.
+            Advertising is off until you choose to allow it. You can decline or disable advertising
+            using the controls near a banner; the PDF tools remain free and fully available.
           </p>
           <ul className="mt-2 list-disc space-y-2 pl-5">
-            <li>
-              Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.
-            </li>
-            <li>
-              Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to your sites and/or other sites on the Internet.
-            </li>
-            <li>
-              Users may opt out of personalized advertising by visiting{" "}
-              <a
-                href="https://www.google.com/settings/ads"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-red-600 underline"
-              >
-                Google Ads Settings
-              </a>.
-            </li>
+            <li>Adsterra may receive network and device information (such as IP address, browser type,
+              and page/referral information), and use cookies or similar technologies for ad delivery
+              and measurement. See <a href="https://adsterra.com/cookies/" target="_blank" rel="noopener noreferrer" className="font-semibold text-red-600 underline">Adsterra's cookie policy</a>.</li>
+            <li>Ads run in isolated, sandboxed frames only on public content pages, not in pages that
+              process your files. The ad network is not given your PDF documents by PDFToolkit.</li>
+            <li>Your advertising preference is stored locally in your browser. You may change it or clear
+              it through your browser settings. Google AdSense verification remains configured, but its
+              ad-serving script is not active in this version.</li>
           </ul>
         </section>
 
@@ -99,7 +92,7 @@ export default function PrivacyPolicyPage() {
             4. Compliance with GDPR and International Regulations
           </h2>
           <p className="mt-3">
-            Because we do not store, process on cloud servers, or catalog your files, PDFToolkit inherently adheres to data minimization principles under the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA).
+            Local document processing and optional advertising are designed to minimize data collection. Advertising preferences can be withdrawn at any time.
           </p>
         </section>
 

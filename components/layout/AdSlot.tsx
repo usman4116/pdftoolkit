@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { ADSENSE_CLIENT } from "@/lib/seo/metadata";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 interface AdSlotProps {
   slotId?: string;
@@ -10,66 +10,128 @@ interface AdSlotProps {
   label?: string;
 }
 
-// Reserved heights per format keep the slot from causing layout shift (CLS)
-// while the ad loads — good for UX and AdSense quality scoring.
-const RESERVED_HEIGHT: Record<NonNullable<AdSlotProps["format"]>, string> = {
-  horizontal: "min-h-[90px] sm:min-h-[100px]",
-  rectangle: "min-h-[250px]",
-  vertical: "min-h-[300px]",
-  auto: "min-h-[100px]",
-};
+// Do not run advertising scripts on pages that handle uploaded files, or
+// contact/legal pages. One banner only on the public home and guide pages.
+const PUBLIC_CONTENT_SLOTS = new Set([
+  "home-middle-banner",
+  "blog-bottom-banner",
+  "blog-post-content-banner",
+]);
 
-export function AdSlot({
-  slotId = "default-slot",
-  format = "horizontal",
-  className = "",
-  label = "Advertisement",
-}: AdSlotProps) {
-  const adRef = useRef<HTMLModElement>(null);
-  const client = ADSENSE_CLIENT;
+const PREFERENCE_KEY = "pdftoolkit-advertising-consent-v1";
+type Preference = "allow" | "decline" | null;
+
+const BANNERS = {
+  desktop: { key: "10755a56024a839af897c3be4a525bb2", width: 728, height: 90 },
+  mobile: { key: "83cb85490bf160c152247ddda17932e9", width: 320, height: 50 },
+} as const;
+
+function bannerDocument(banner: (typeof BANNERS)[keyof typeof BANNERS]) {
+  // The exact publisher-provided banner code runs only inside an opaque-origin
+  // sandbox. No access to the surrounding application, uploads, or localStorage.
+  const options = JSON.stringify({
+    key: banner.key,
+    format: "iframe",
+    height: banner.height,
+    width: banner.width,
+    params: {},
+  });
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Advertisement</title><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>var atOptions = ${options};</script><script data-cfasync="false" src="https://bauval.org/22/${banner.key}"></script></body></html>`;
+}
+
+export function AdSlot(props: AdSlotProps) {
+  if (!props.slotId || !PUBLIC_CONTENT_SLOTS.has(props.slotId)) return null;
+  return <ContentAd {...props} />;
+}
+
+function ContentAd({ className = "", label = "Advertisement" }: AdSlotProps) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const [preference, setPreference] = useState<Preference>(null);
+  const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [width, setWidth] = useState(0);
 
   useEffect(() => {
-    if (client && typeof window !== "undefined") {
-      try {
-        ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
-      } catch (err) {
-        // Safe swallow of adsbygoogle push error
-      }
-    }
-  }, [client]);
+    try {
+      const saved = localStorage.getItem(PREFERENCE_KEY);
+      if (saved === "allow" || saved === "decline") setPreference(saved);
+    } catch { /* User storage can be disabled. */ }
+    setReady(true);
+    const el = slotRef.current;
+    if (!el) return;
+    const measure = () => setWidth(el.clientWidth);
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(el);
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry?.isIntersecting) { setVisible(true); observer.disconnect(); } },
+      { rootMargin: "0px", threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => { resize.disconnect(); observer.disconnect(); };
+  }, []);
+
+  function choose(next: Preference) {
+    setPreference(next);
+    try {
+      if (next) localStorage.setItem(PREFERENCE_KEY, next);
+      else localStorage.removeItem(PREFERENCE_KEY);
+    } catch { /* Preference remains valid for this visit. */ }
+  }
+
+  const banner = width >= BANNERS.desktop.width
+    ? BANNERS.desktop
+    : width >= BANNERS.mobile.width ? BANNERS.mobile : null;
 
   return (
     <div
-      className={`my-8 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 text-center dark:border-slate-800/80 dark:bg-slate-900/30 ${className}`}
+      ref={slotRef}
+      className={`my-8 flex flex-col items-center justify-center text-center ${className}`}
       role="complementary"
       aria-label="Advertisement"
+      data-ad-provider="adsterra"
     >
-      {/* Clear, honest label — required so ads are never mistaken for content */}
-      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
-        {label}
-      </div>
-
-      <div className={`flex items-center justify-center ${RESERVED_HEIGHT[format]}`}>
-        {client ? (
-          <ins
-            ref={adRef}
-            className="adsbygoogle block w-full"
-            style={{ display: "block" }}
-            data-ad-client={client}
-            data-ad-slot={slotId}
-            data-ad-format={format}
-            data-full-width-responsive="true"
-          />
-        ) : (
-          /* Development / Unset AdSense placeholder */
-          <div className="flex w-full flex-col items-center justify-center gap-1 rounded-lg bg-slate-100/50 py-6 text-slate-400 dark:bg-slate-800/30 dark:text-slate-500">
-            <span className="text-xs font-semibold tracking-wide">Ad Placement Area</span>
-            <span className="text-[11px]">
-              Set <code className="rounded bg-slate-200/80 px-1 py-0.5 text-red-600 dark:bg-slate-700 dark:text-red-400">NEXT_PUBLIC_ADSENSE_CLIENT</code> to activate live ads
-            </span>
-          </div>
-        )}
-      </div>
+      {ready && preference === "decline" ? (
+        <button type="button" onClick={() => choose(null)} className="text-xs text-slate-500 underline">
+          Advertising preferences
+        </button>
+      ) : ready && preference === "allow" ? (
+        <>
+          <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-slate-500">{label}</p>
+          {banner && (
+            <div style={{ width: banner.width, height: banner.height }} className="max-w-full overflow-hidden">
+              {visible && (
+                <iframe
+                  title="Adsterra banner advertisement"
+                  srcDoc={bannerDocument(banner)}
+                  width={banner.width}
+                  height={banner.height}
+                  sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  loading="lazy"
+                  className="block border-0"
+                />
+              )}
+            </div>
+          )}
+          <button type="button" onClick={() => choose("decline")} className="mt-2 text-xs text-slate-500 underline">
+            Disable advertising
+          </button>
+        </>
+      ) : (
+        <div className="w-full max-w-2xl rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+          <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Optional advertising</p>
+          <p className="mx-auto mt-1 max-w-lg text-xs leading-relaxed text-slate-500">
+            Allow Adsterra banner ads on public content pages. The ad provider may receive your IP address
+            and device information or use cookies. PDF tools remain free either way; advertising never runs
+            on the file-processing pages. <Link href="/privacy-policy" className="underline">Privacy details</Link>.
+          </p>
+          {ready && <div className="mt-3 flex flex-wrap justify-center gap-2">
+            <button type="button" onClick={() => choose("allow")} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium dark:border-slate-700">Allow advertising</button>
+            <button type="button" onClick={() => choose("decline")} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium dark:border-slate-700">No thanks</button>
+          </div>}
+        </div>
+      )}
     </div>
   );
 }
