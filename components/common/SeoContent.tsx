@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { CheckCircle, ShieldCheck, Zap, Laptop, ArrowRight } from "lucide-react";
+import { AdSlot } from "@/components/layout/AdSlot";
 import { ToolItem } from "@/lib/tools-data";
 
 interface SeoContentProps {
@@ -106,6 +107,7 @@ export function SeoContent({ tool, relatedTools = [] }: SeoContentProps) {
             </div>
           </section>
         )}
+        <AdSlot slotId="tool-guide-banner" />
       </div>
     </article>
   );

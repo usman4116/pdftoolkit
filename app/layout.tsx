@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
+import { AdRailLayout } from "@/components/layout/AdRailLayout";
 import { Footer } from "@/components/layout/Footer";
 import {
   SITE_NAME,
@@ -144,7 +145,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased selection:bg-red-600 selection:text-white dark:bg-slate-950 dark:text-slate-100">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <AdRailLayout>{children}</AdRailLayout>
         <Footer />
       </body>
     </html>

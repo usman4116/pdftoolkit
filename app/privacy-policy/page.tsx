@@ -2,6 +2,7 @@ import React from "react";
 import { ShieldCheck, Lock, EyeOff, Server } from "lucide-react";
 import { generateToolMetadata } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/layout/AdSlot";
+import { AdPreferences } from "@/components/layout/AdPreferences";
 
 export const metadata = generateToolMetadata(
   "Privacy Policy",
@@ -71,20 +72,21 @@ export default function PrivacyPolicyPage() {
             <h2>3. Optional Third-Party Advertising &amp; Cookies</h2>
           </div>
           <p className="mt-3">
-            PDFToolkit uses optional Adsterra banner advertising on the homepage and public guides.
-            Advertising is off until you choose to allow it. You can decline or disable advertising
-            using the controls near a banner; the PDF tools remain free and fully available.
+            PDFToolkit displays Adsterra banner, native and social advertising on public content and PDF tool pages. Banners may appear by default for visitors in Pakistan; visitors in other or unknown regions must opt in before advertising scripts load. You can change your advertising choice in the privacy settings below. The PDF tools remain free and fully available.
           </p>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>Adsterra may receive network and device information (such as IP address, browser type,
               and page/referral information), and use cookies or similar technologies for ad delivery
               and measurement. See <a href="https://adsterra.com/cookies/" target="_blank" rel="noopener noreferrer" className="font-semibold text-red-600 underline">Adsterra's cookie policy</a>.</li>
-            <li>Ads run in isolated, sandboxed frames only on public content pages, not in pages that
-              process your files. The ad network is not given your PDF documents by PDFToolkit.</li>
+            <li>Ads run in isolated, sandboxed frames that cannot read the parent page or your uploaded files.
+              PDFToolkit does not transmit your PDF documents to its advertising provider.</li>
+            <li>Optional sponsored offers and popunder advertisements are clearly labeled and may open a separate advertiser window only after you choose to interact with the sponsored area. They are not download controls, and
+              the advertiser may receive network/device information if you choose to open its site.</li>
             <li>Your advertising preference is stored locally in your browser. You may change it or clear
               it through your browser settings. Google AdSense verification remains configured, but its
               ad-serving script is not active in this version.</li>
           </ul>
+          <AdPreferences />
         </section>
 
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-8">

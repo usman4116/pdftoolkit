@@ -152,7 +152,7 @@ export default function HomePage() {
       </section>
 
       {/* Mid-Page Ad Placement */}
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-0 sm:px-6 lg:px-8">
         <AdSlot slotId="home-middle-banner" format="horizontal" />
       </div>
 
@@ -322,8 +322,8 @@ export default function HomePage() {
       </div>
 
       {/* Pre-Footer AdSlot */}
-      <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-        <AdSlot slotId="home-bottom-banner" format="horizontal" />
+      <div className="mx-auto w-full max-w-7xl px-0 pb-12 sm:px-6 lg:px-8">
+        <AdSlot slotId="home-bottom-banner" format="rectangle" />
       </div>
     </div>
   );
